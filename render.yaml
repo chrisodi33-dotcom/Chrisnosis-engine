@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: chrisnosis-engine
+    runtime: node
+    region: singapore
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: chrisnosis-auth
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: BOT_NAME
+        value: Chrisnosis
+      - key: OWNER_NAME
+        value: Solomon Chris
+      - key: OWNER_NUMBER
+        sync: false
+      - key: SESSION_DIR
+        value: /var/data/auth
+      - key: PORT
+        value: 10000
